@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Mission: Make Her Smile Again</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============================================= -->
+    <!-- 🔊 MUSIC CONTROL (Always Visible)             -->
+    <!-- ============================================= -->
+    <button id="musicToggle" class="music-btn" title="Toggle Music">
+        <i class="fas fa-volume-mute"></i>
+    </button>
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/audio/2022/02/22/audio_d1718ab41b.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ============================================= -->
+    <!-- 💕 FLOATING HEARTS (Background Animation)      -->
+    <!-- ============================================= -->
+    <div id="heartsContainer" class="hearts-container"></div>
+
+    <!-- ============================================= -->
+    <!-- 📍 NAVIGATION DOTS                            -->
+    <!-- ============================================= -->
+    <nav class="nav-dots">
+        <span class="dot active" data-section="0" title="Landing"></span>
+        <span class="dot" data-section="1" title="Apology"></span>
+        <span class="dot" data-section="2" title="Are You Angry?"></span>
+        <span class="dot" data-section="3" title="Why I Like You"></span>
+        <span class="dot" data-section="4" title="Final"></span>
+    </nav>
+
+    <!-- ============================================= -->
+    <!-- 🎀 SECTION 1: LANDING PAGE                    -->
+    <!-- ============================================= -->
+    <section id="section-landing" class="section active">
+        <div class="section-content landing-content">
+            <div class="landing-emoji">💌</div>
+            <div id="typewriter" class="typewriter-text"></div>
+            <button id="startBtn" class="glow-btn hidden">
+                <span>Open With Care 💗</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 💌 SECTION 2: APOLOGY SECTION                 -->
+    <!-- ============================================= -->
+    <section id="section-apology" class="section">
+        <div class="section-content apology-content">
+            <div class="heart-animation-container">
+                <div id="brokenHeart" class="broken-heart">
+                    <span class="heart-left">💔</span>
+                    <span class="heart-right"></span>
+                </div>
+                <div id="wholeHeart" class="whole-heart hidden">❤️</div>
+            </div>
+            <h2 class="section-title fade-in-up">💔 "I Think I Made A Tiny Mistake…"</h2>
+            <div class="apology-message fade-in-up">
+                <p>Maybe I rushed.</p>
+                <p>Maybe I got emotional.</p>
+                <p>Maybe I like you a little too much… 😅</p>
+                <br>
+                <p class="highlight">But hurting you?</p>
+                <p class="highlight bold">That was never the plan.</p>
+            </div>
+            <div class="sorry-gif fade-in-up">
+                <img src="tkthao219-bubududu (1).gif" alt="Sorry Teddy Bear" class="teddy-gif">
+            </div>
+            <button class="next-btn fade-in-up" data-next="2">
+                Continue → 
+            </button>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 😜 SECTION 3: FUN INTERACTIVE                 -->
+    <!-- ============================================= -->
+    <section id="section-interactive" class="section">
+        <div class="section-content interactive-content">
+            <h2 class="section-title fade-in-up">So tell me honestly…</h2>
+            <p class="question-text fade-in-up">👉 Are you still angry?</p>
+            
+            <div class="anger-buttons fade-in-up">
+                <button class="anger-btn angry" data-response="angry">
+                    😡 YES
+                </button>
+                <button class="anger-btn little" data-response="little">
+                    😌 A LITTLE
+                </button>
+                <button class="anger-btn no" data-response="no">
+                    😊 NO
+                </button>
+            </div>
+
+            <div id="angerResponse" class="anger-response hidden"></div>
+
+            <!-- Moving NO button game -->
+            <div id="movingBtnContainer" class="moving-btn-container hidden">
+                <p class="moving-text">Okay one more question… Do you forgive me?</p>
+                <div class="moving-btn-wrapper">
+                    <button class="moving-yes-btn">✅ Yes!</button>
+                    <button id="movingNoBtn" class="moving-no-btn">❌ No</button>
+                </div>
+                <div id="forgiveResponse" class="forgive-response hidden"></div>
+            </div>
+
+            <button class="next-btn fade-in-up hidden" id="toSliderBtn" data-next="3">
+                See Why I Like You →
+            </button>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 🌸 SECTION 4: WHY I LIKE YOU SLIDER           -->
+    <!-- ============================================= -->
+    <section id="section-slider" class="section">
+        <div class="section-content slider-content">
+            <h2 class="section-title fade-in-up">🌸 Why I Like You</h2>
+            
+            <div class="slider-wrapper fade-in-up">
+                <button class="slider-arrow left" id="sliderPrev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="slider-track-container">
+                    <div class="slider-track" id="sliderTrack">
+                        <div class="slide-card" style="--card-color: #ff6b9d;">
+                            <div class="card-emoji">😊</div>
+                            <h3>Your Smile</h3>
+                            <p>It literally lights up everything around you. I'm not even exaggerating… okay maybe a little 😏</p>
+                        </div>
+                        <div class="slide-card" style="--card-color: #c44dff;">
+                            <div class="card-emoji">😤</div>
+                            <h3>When You Get Angry</h3>
+                            <p>You try to look scary but honestly? It's the cutest thing ever. Don't tell anyone I said that 🤫</p>
+                        </div>
+                        <div class="slide-card" style="--card-color: #4dc9f6;">
+                            <div class="card-emoji">😎</div>
+                            <h3>Your Driving Skills</h3>
+                            <p>The confidence, the style, the "I know what I'm doing" energy… even when we're a little lost 😂</p>
+                        </div>
+                        <div class="slide-card" style="--card-color: #f7b731;">
+                            <div class="card-emoji">💗</div>
+                            <h3>You Ignore Me But Still Care</h3>
+                            <p>You pretend like you don't care, but then you check on me anyway. That's the best kind of care 🥺</p>
+                        </div>
+                        <div class="slide-card" style="--card-color: #26de81;">
+                            <div class="card-emoji">✨</div>
+                            <h3>Just… You</h3>
+                            <p>The way you exist in this world, being unapologetically yourself. That's what I like the most 💫</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="slider-arrow right" id="sliderNext">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="slider-dots" id="sliderDots"></div>
+
+            <button class="next-btn fade-in-up" data-next="4">
+                One Last Thing… →
+            </button>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 💎 SECTION 5: FINAL – WARM ENDING             -->
+    <!-- ============================================= -->
+    <section id="section-final" class="section">
+        <div class="section-content final-content">
+            <div class="final-icon fade-in-up">🌙</div>
+            <div class="final-message fade-in-up">
+                <p>I don't want an answer.</p>
+                <p>I don't want pressure.</p>
+                <p class="highlight">I just want you to smile again.</p>
+                <br>
+                <p class="soft">And maybe…</p>
+                <p class="soft">One day…</p>
+                <p class="soft">When the timing is right…</p>
+                <p class="highlight bold">We'll laugh about this Valentine's Day.</p>
+            </div>
+            <button id="restartBtn" class="glow-btn restart-btn fade-in-up">
+                <span>💖 Let's Restart?</span>
+            </button>
+            <div id="confettiCanvas" class="confetti-canvas"></div>
+        </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- ✨ FIREWORKS CANVAS (for "No" anger response)  -->
+    <!-- ============================================= -->
+    <canvas id="fireworksCanvas" class="fireworks-canvas hidden"></canvas>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

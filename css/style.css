@@ -1,0 +1,874 @@
+/* ============================================= */
+/* 🎨 CSS VARIABLES & RESET                      */
+/* ============================================= */
+:root {
+    --bg-dark: #0d0d1a;
+    --bg-dark-2: #1a1a2e;
+    --pink: #ff6b9d;
+    --pink-light: #ff9ec6;
+    --pink-glow: rgba(255, 107, 157, 0.4);
+    --purple: #c44dff;
+    --purple-glow: rgba(196, 77, 255, 0.3);
+    --text-light: #f0e6f6;
+    --text-soft: #c9b8d9;
+    --gold: #f7b731;
+    --red: #ff4757;
+    --green: #26de81;
+    --font-cursive: 'Dancing Script', cursive;
+    --font-main: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* ============================================= */
+/* 🔊 MUSIC BUTTON                              */
+/* ============================================= */
+.music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--pink);
+    background: rgba(255, 107, 157, 0.15);
+    color: var(--pink);
+    font-size: 1.2rem;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-btn:hover {
+    background: rgba(255, 107, 157, 0.3);
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--pink-glow);
+}
+
+.music-btn.playing {
+    animation: pulse-ring 1.5s ease infinite;
+}
+
+@keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 var(--pink-glow); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 107, 157, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 107, 157, 0); }
+}
+
+/* ============================================= */
+/* 💕 FLOATING HEARTS                            */
+/* ============================================= */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -10%;
+    animation: floatUp linear infinite;
+    opacity: 0;
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 6px var(--pink-glow));
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.5);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 0.5;
+        transform: translateY(-50vh) rotate(180deg) scale(1);
+    }
+    90% {
+        opacity: 0.2;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg) scale(0.3);
+        opacity: 0;
+    }
+}
+
+/* ============================================= */
+/* 📍 NAVIGATION DOTS                            */
+/* ============================================= */
+.nav-dots {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+
+.dot:hover {
+    background: var(--pink-light);
+    border-color: var(--pink);
+    transform: scale(1.3);
+}
+
+.dot.active {
+    background: var(--pink);
+    border-color: var(--pink-light);
+    transform: scale(1.3);
+    box-shadow: 0 0 12px var(--pink-glow);
+}
+
+/* ============================================= */
+/* 📄 SECTION BASE STYLES                       */
+/* ============================================= */
+.section {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.section.active {
+    display: flex;
+    animation: fadeInSection 0.8s ease;
+}
+
+@keyframes fadeInSection {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-content {
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+}
+
+.section-title {
+    font-family: var(--font-cursive);
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    color: var(--pink);
+    margin-bottom: 30px;
+    text-shadow: 0 0 30px var(--pink-glow);
+}
+
+/* ============================================= */
+/* ✨ ANIMATION UTILITIES                        */
+/* ============================================= */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.fade-in-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ============================================= */
+/* 🎀 SECTION 1: LANDING PAGE                    */
+/* ============================================= */
+.landing-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.landing-emoji {
+    font-size: 4rem;
+    animation: bounce 2s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.typewriter-text {
+    font-family: var(--font-cursive);
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    color: var(--text-light);
+    min-height: 250px;
+    line-height: 1.8;
+    text-align: center;
+    white-space: pre-wrap;
+}
+
+.typewriter-text .cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.2em;
+    background: var(--pink);
+    margin-left: 4px;
+    animation: blink 0.8s step-end infinite;
+    vertical-align: text-bottom;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ============================================= */
+/* ✨ GLOW BUTTON                                */
+/* ============================================= */
+.glow-btn {
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    font-family: var(--font-main);
+    font-weight: 500;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 25px var(--pink-glow);
+}
+
+.glow-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 40px var(--pink-glow), 0 0 60px var(--purple-glow);
+}
+
+.glow-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.glow-btn:hover::before {
+    opacity: 1;
+}
+
+/* ============================================= */
+/* 💌 SECTION 2: APOLOGY                         */
+/* ============================================= */
+.apology-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.heart-animation-container {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.broken-heart {
+    font-size: 4rem;
+    display: flex;
+    animation: heartBreak 2s ease;
+}
+
+.broken-heart .heart-left {
+    display: inline-block;
+    animation: shakeLeft 3s ease infinite;
+}
+
+@keyframes shakeLeft {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    25% { transform: translateX(-5px) rotate(-5deg); }
+    75% { transform: translateX(3px) rotate(3deg); }
+}
+
+.whole-heart {
+    font-size: 4rem;
+    animation: heartPulse 1.5s ease infinite;
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.apology-message {
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    line-height: 2;
+    color: var(--text-soft);
+}
+
+.apology-message .highlight {
+    color: var(--pink-light);
+    font-size: 1.15em;
+}
+
+.apology-message .bold {
+    font-weight: 600;
+    color: var(--pink);
+}
+
+.sorry-gif {
+    margin: 20px 0;
+}
+
+/* .teddy-gif {
+    width: 200px;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    border: 3px solid rgba(255, 107, 157, 0.3);
+} */
+
+.next-btn {
+    padding: 14px 35px;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    font-weight: 500;
+    border: 2px solid var(--pink);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--pink-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.next-btn:hover {
+    background: var(--pink);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px var(--pink-glow);
+}
+
+/* ============================================= */
+/* 😜 SECTION 3: INTERACTIVE                     */
+/* ============================================= */
+.interactive-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+.question-text {
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+    font-family: var(--font-cursive);
+    color: var(--text-light);
+}
+
+.anger-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.anger-btn {
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    font-weight: 500;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.anger-btn.angry {
+    background: linear-gradient(135deg, #ff4757, #ff6b6b);
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+}
+
+.anger-btn.angry:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 71, 87, 0.5);
+}
+
+.anger-btn.little {
+    background: linear-gradient(135deg, #f7b731, #ffa502);
+    box-shadow: 0 4px 15px rgba(247, 183, 49, 0.3);
+}
+
+.anger-btn.little:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(247, 183, 49, 0.5);
+}
+
+.anger-btn.no {
+    background: linear-gradient(135deg, #26de81, #20bf6b);
+    box-shadow: 0 4px 15px rgba(38, 222, 129, 0.3);
+}
+
+.anger-btn.no:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(38, 222, 129, 0.5);
+}
+
+.anger-response {
+    font-size: 1.15rem;
+    padding: 25px 30px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    max-width: 500px;
+    animation: popIn 0.5s ease;
+    line-height: 1.7;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Moving Button Game */
+.moving-btn-container {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.moving-text {
+    font-family: var(--font-cursive);
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: var(--text-soft);
+}
+
+.moving-btn-wrapper {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    min-height: 80px;
+    position: relative;
+}
+
+.moving-yes-btn,
+.moving-no-btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    font-weight: 500;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.moving-yes-btn {
+    background: linear-gradient(135deg, #26de81, #20bf6b);
+    color: white;
+    box-shadow: 0 4px 15px rgba(38, 222, 129, 0.3);
+}
+
+.moving-yes-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(38, 222, 129, 0.5);
+}
+
+.moving-no-btn {
+    background: linear-gradient(135deg, #ff4757, #ff6b6b);
+    color: white;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.3);
+}
+
+.forgive-response {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    color: var(--green);
+    animation: popIn 0.5s ease;
+}
+
+/* ============================================= */
+/* 🌸 SECTION 4: WHY I LIKE YOU SLIDER           */
+/* ============================================= */
+.slider-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.slider-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.slider-track-container {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 25px;
+}
+
+.slider-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.slide-card {
+    min-width: 100%;
+    padding: 40px 30px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.slide-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--card-color), transparent);
+    border-radius: 25px 25px 0 0;
+}
+
+.card-emoji {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+
+.slide-card h3 {
+    font-family: var(--font-cursive);
+    font-size: 1.6rem;
+    color: var(--pink-light);
+    margin-bottom: 15px;
+}
+
+.slide-card p {
+    font-size: 1rem;
+    color: var(--text-soft);
+    line-height: 1.7;
+}
+
+.slider-arrow {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid var(--pink);
+    background: rgba(255, 107, 157, 0.1);
+    color: var(--pink);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.slider-arrow:hover {
+    background: var(--pink);
+    color: white;
+    transform: scale(1.1);
+}
+
+.slider-dots {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.slider-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+    background: var(--pink);
+    transform: scale(1.3);
+    box-shadow: 0 0 10px var(--pink-glow);
+}
+
+/* ============================================= */
+/* 💎 SECTION 5: FINAL                           */
+/* ============================================= */
+.final-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+}
+
+.final-icon {
+    font-size: 4rem;
+    animation: float 3s ease infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.final-message {
+    font-size: clamp(1.05rem, 3vw, 1.3rem);
+    line-height: 2.2;
+    color: var(--text-soft);
+}
+
+.final-message .highlight {
+    color: var(--pink-light);
+    font-size: 1.15em;
+}
+
+.final-message .bold {
+    font-weight: 600;
+    color: var(--pink);
+}
+
+.final-message .soft {
+    opacity: 0.7;
+    font-style: italic;
+}
+
+.restart-btn {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    padding: 18px 50px;
+}
+
+/* Confetti */
+.confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: confettiFall linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Fireworks Canvas */
+.fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 998;
+    pointer-events: none;
+}
+
+/* ============================================= */
+/* 📱 RESPONSIVE DESIGN                          */
+/* ============================================= */
+@media (max-width: 768px) {
+    .nav-dots {
+        right: 10px;
+        gap: 10px;
+    }
+    
+    .dot {
+        width: 10px;
+        height: 10px;
+    }
+
+    .music-btn {
+        top: 15px;
+        right: 15px;
+        width: 42px;
+        height: 42px;
+        font-size: 1rem;
+    }
+
+    .section {
+        padding: 30px 15px;
+    }
+
+    .typewriter-text {
+        min-height: 280px;
+    }
+
+    .anger-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .anger-btn {
+        width: 100%;
+    }
+
+    .slider-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 0.85rem;
+    }
+
+    .slide-card {
+        padding: 30px 20px;
+    }
+
+    .teddy-gif {
+        width: 150px;
+    }
+
+    .glow-btn {
+        padding: 14px 30px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .slider-wrapper {
+        gap: 8px;
+    }
+
+    .slider-arrow {
+        width: 32px;
+        height: 32px;
+    }
+
+    .card-emoji {
+        font-size: 2.5rem;
+    }
+
+    .slide-card h3 {
+        font-size: 1.3rem;
+    }
+
+    .final-message {
+        line-height: 2;
+    }
+}
+
+/* ============================================= */
+/* 🌟 BACKGROUND GRADIENT ANIMATION              */
+/* ============================================= */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 20% 50%, rgba(120, 0, 80, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(80, 0, 120, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(255, 107, 157, 0.05) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+    animation: bgShift 10s ease infinite alternate;
+}
+
+@keyframes bgShift {
+    0% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* ============================================= */
+/* ⭐ STAR TWINKLE BACKGROUND                    */
+/* ============================================= */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1px 1px at 50% 30%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 70% 70%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,0.2), transparent),
+        radial-gradient(1px 1px at 85% 15%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1.5px 1.5px at 45% 90%, rgba(255,200,255,0.4), transparent),
+        radial-gradient(1px 1px at 60% 10%, rgba(255,255,255,0.3), transparent),
+        radial-gradient(1.5px 1.5px at 25% 45%, rgba(200,200,255,0.3), transparent);
+    z-index: 0;
+    pointer-events: none;
+    animation: twinkle 4s ease infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
